@@ -2,7 +2,7 @@ var fs = require('fs');
 var path = require('path');
 var test = require('node:test');
 var assert = require('node:assert/strict');
-var JSZip = require('@turbowarp/jszip');
+var JSZip = require('@sailfish/jszip');
 var unzip = require('../../lib/unzip');
 
 var fixtures = {
