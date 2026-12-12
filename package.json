@@ -18,11 +18,10 @@
     "build:validators": "node scripts/build-validators.js"
   },
   "dependencies": {
-    "@turbowarp/json": "^0.1.1",
-    "@turbowarp/jszip": "^4.0.0",
-    "@turbowarp/sb3fix": "^0.6.0",
     "ajv": "8.20.0",
-    "pify": "4.0.1"
+    "@sailfish/json": "workspace:*",
+    "@sailfish/sb3fix": "workspace:*",
+    "@sailfish/jszip": "workspace:*"
   },
   "devDependencies": {
     "babel-eslint": "10.1.0",
@@ -33,5 +32,6 @@
   "engines": {
     "node": ">=8.0"
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "type": "module"
 }

@@ -1,6 +1,6 @@
 var test = require('node:test');
 var assert = require('node:assert/strict');
-var JSZip = require('@turbowarp/jszip');
+var JSZip = require('@sailfish/jszip');
 var data = require('../fixtures/data');
 var parser = require('../../index');
 
