@@ -6,5 +6,5 @@
 npm-*
 
 # Testing
-/.nyc_output
+/coverage
 /lcov.info
