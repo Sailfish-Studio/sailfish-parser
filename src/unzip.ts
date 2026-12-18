@@ -1,4 +1,3 @@
-import JSZip from '@sailfish/jszip';
 import type {ProjectZip} from './types.ts';
 
 const UNZIP_ERROR = 'Failed to unzip and extract project.json, with error: ';
@@ -16,6 +15,10 @@ export default async function unzip(
     isSprite: boolean
 ): Promise<[string, ProjectZip]> {
     try {
+        // @why JSZip (+ pako + readable-stream) is only needed for zip inputs, so
+        // load it on demand instead of pulling it into the parser's module graph.
+        // Keeps the editor's first screen from loading the zip stack (sailfish-vm#4).
+        const {default: JSZip} = await import('@sailfish/jszip');
         const zip = await JSZip.loadAsync(input as Parameters<typeof JSZip.loadAsync>[0]);
         // Look for the JSON file in the root or in a subdirectory; assumes there
         // is only one sprite or project JSON in the zip file.
